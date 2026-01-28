@@ -1,0 +1,12 @@
+- name: Destruir stack de monitoramento (Docker Compose)
+  hosts: monitoring
+  # become: true
+
+  vars:
+    project_path: "/home/{{ ansible_user }}/{{ project_name }}"
+
+  tasks:
+    - name: Executar tasks de destruição
+      include_role:
+        name: monitoring
+        tasks_from: destroy_containers.yml

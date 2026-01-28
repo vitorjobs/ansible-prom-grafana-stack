@@ -1,0 +1,46 @@
+- name: Setup Stack de Monitoramento com Docker Compose
+  hosts: monitoring
+  # become: true
+  roles:
+    - monitoring
+  # gather_facts: yes
+
+
+
+  post_tasks:
+    - name: Exibir resumo e troubleshooting
+      debug:
+        msg:
+          - "🔍 DIAGNÓSTICO:"
+          # - "Docker Compose versão: {{ compose_version.stdout }}"
+          - "Diretório do projeto: {{ project_path }}"
+          - ""
+          - "📋 COMANDOS MANUAIS PARA VERIFICAR:"
+          - "1. Verificar arquivo docker-compose.yml:"
+          - "   cat {{ project_path }}/docker-compose.yml"
+          - ""
+          - "2. Validar configuração:"
+          - "   cd {{ project_path }} && docker compose config"
+          - ""
+          - "3. Executar manualmente:"
+          - "   cd {{ project_path }} && docker compose up -d"
+          - ""
+          - "4. Ver todos os containers:"
+          - "   docker ps -a"
+          - ""
+          # - "5. Ver redes Docker:"
+          # - "   docker network ls"
+          # - "   docker network inspect {{ docker_network.name }}"
+          - ""
+          - "6. Ver logs:"
+          - "   cd {{ project_path }} && docker compose logs"
+          - ""
+
+    # - name: Exibir resumo da instalação
+    #   debug:
+    #     msg:
+    #       - "✅ STACK DE MONITORAMENTO INSTALADA COM SUCESSO!"
+    #       - "📊 Prometheus: http://localhost:{{ containers.prometheus.host_port }}"
+    #       - "📈 Grafana: http://localhost:{{ containers.grafana.host_port }}"
+    #       - "🔐 Usuário: {{ containers.grafana.admin_user }} / Senha: {{ containers.grafana.admin_password }}"
+    #       - "📁 Diretório: {{ project_path }}"      

@@ -1,0 +1,48 @@
+2026-01-26 22:52:05,799 p=2295931 u=guedes n=ansible | PLAY [Setup Stack de Monitoramento com Docker Compose] *****************************************************************
+2026-01-26 22:52:05,819 p=2295931 u=guedes n=ansible | TASK [Gathering Facts] *************************************************************************************************
+2026-01-26 22:52:06,180 p=2295931 u=guedes n=ansible | fatal: [localhost]: FAILED! => {"ansible_facts": {}, "changed": false, "failed_modules": {"setup": {"failed": true, "module_stderr": "sudo: uma senha é necessária\n", "module_stdout": "", "msg": "MODULE FAILURE\nSee stdout/stderr for the exact error", "rc": 1}}, "msg": "The following modules failed to execute: setup\n"}
+2026-01-26 22:52:06,181 p=2295931 u=guedes n=ansible | PLAY RECAP *************************************************************************************************************
+2026-01-26 22:52:06,181 p=2295931 u=guedes n=ansible | localhost                  : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-01-26 22:52:09,590 p=2297653 u=guedes n=ansible | PLAY [Setup Stack de Monitoramento com Docker Compose] *****************************************************************
+2026-01-26 22:52:09,604 p=2297653 u=guedes n=ansible | TASK [Gathering Facts] *************************************************************************************************
+2026-01-26 22:52:09,921 p=2297653 u=guedes n=ansible | fatal: [localhost]: FAILED! => {"ansible_facts": {}, "changed": false, "failed_modules": {"setup": {"failed": true, "module_stderr": "sudo: uma senha é necessária\n", "module_stdout": "", "msg": "MODULE FAILURE\nSee stdout/stderr for the exact error", "rc": 1}}, "msg": "The following modules failed to execute: setup\n"}
+2026-01-26 22:52:09,922 p=2297653 u=guedes n=ansible | PLAY RECAP *************************************************************************************************************
+2026-01-26 22:52:09,922 p=2297653 u=guedes n=ansible | localhost                  : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-01-26 22:53:55,980 p=2344065 u=guedes n=ansible | ERROR! the playbook: playbook_create_docker_compose.yml could not be found
+2026-01-26 22:54:52,801 p=2368924 u=guedes n=ansible | ERROR! the playbook: playbook_create_docker_compose.yml could not be found
+2026-01-26 22:55:20,801 p=2380790 u=guedes n=ansible | playbook: playbook_create.yml
+2026-01-26 22:55:20,801 p=2380790 u=guedes n=ansible |   play #1 (monitoring): Setup Stack de Monitoramento com Docker Compose	TAGS: []
+2026-01-26 22:55:20,803 p=2380790 u=guedes n=ansible |       TASK TAGS: []
+
+2026-01-26 22:55:30,546 p=2384961 u=guedes n=ansible | PLAY [Setup Stack de Monitoramento com Docker Compose] *****************************************************************
+2026-01-26 22:55:30,571 p=2384961 u=guedes n=ansible | TASK [Gathering Facts] *************************************************************************************************
+2026-01-26 22:55:30,936 p=2384961 u=guedes n=ansible | fatal: [localhost]: FAILED! => {"ansible_facts": {}, "changed": false, "failed_modules": {"setup": {"failed": true, "module_stderr": "sudo: uma senha é necessária\n", "module_stdout": "", "msg": "MODULE FAILURE\nSee stdout/stderr for the exact error", "rc": 1}}, "msg": "The following modules failed to execute: setup\n"}
+2026-01-26 22:55:30,938 p=2384961 u=guedes n=ansible | PLAY RECAP *************************************************************************************************************
+2026-01-26 22:55:30,938 p=2384961 u=guedes n=ansible | localhost                  : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-01-26 22:56:59,641 p=2423282 u=guedes n=ansible | PLAY [Setup Stack de Monitoramento com Docker Compose] *****************************************************************
+2026-01-26 22:56:59,656 p=2423282 u=guedes n=ansible | TASK [Gathering Facts] *************************************************************************************************
+2026-01-26 22:56:59,971 p=2423282 u=guedes n=ansible | fatal: [localhost]: FAILED! => {"ansible_facts": {}, "changed": false, "failed_modules": {"setup": {"failed": true, "module_stderr": "sudo: uma senha é necessária\n", "module_stdout": "", "msg": "MODULE FAILURE\nSee stdout/stderr for the exact error", "rc": 1}}, "msg": "The following modules failed to execute: setup\n"}
+2026-01-26 22:56:59,973 p=2423282 u=guedes n=ansible | PLAY RECAP *************************************************************************************************************
+2026-01-26 22:56:59,974 p=2423282 u=guedes n=ansible | localhost                  : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-01-26 22:57:28,903 p=2435875 u=guedes n=ansible | PLAY [Setup Stack de Monitoramento com Docker Compose] *****************************************************************
+2026-01-26 22:57:28,917 p=2435875 u=guedes n=ansible | TASK [Gathering Facts] *************************************************************************************************
+2026-01-26 22:57:29,249 p=2435875 u=guedes n=ansible | fatal: [localhost]: FAILED! => {"ansible_facts": {}, "changed": false, "failed_modules": {"setup": {"failed": true, "module_stderr": "sudo: uma senha é necessária\n", "module_stdout": "", "msg": "MODULE FAILURE\nSee stdout/stderr for the exact error", "rc": 1}}, "msg": "The following modules failed to execute: setup\n"}
+2026-01-26 22:57:29,250 p=2435875 u=guedes n=ansible | PLAY RECAP *************************************************************************************************************
+2026-01-26 22:57:29,251 p=2435875 u=guedes n=ansible | localhost                  : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-01-26 22:58:45,639 p=2468861 u=guedes n=ansible | PLAY [Testar variáveis] ************************************************************************************************
+2026-01-26 22:58:45,653 p=2468861 u=guedes n=ansible | TASK [Gathering Facts] *************************************************************************************************
+2026-01-26 22:58:48,404 p=2468861 u=guedes n=ansible | ok: [localhost]
+2026-01-26 22:58:48,425 p=2468861 u=guedes n=ansible | TASK [Mostrar variáveis] ***********************************************************************************************
+2026-01-26 22:58:48,483 p=2468861 u=guedes n=ansible | ok: [localhost] => {
+    "msg": [
+        "project_path: /home/guedes/monitoring",
+        "project_name: monitoring"
+    ]
+}
+2026-01-26 22:58:48,486 p=2468861 u=guedes n=ansible | PLAY RECAP *************************************************************************************************************
+2026-01-26 22:58:48,486 p=2468861 u=guedes n=ansible | localhost                  : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2026-01-26 22:59:27,535 p=2486963 u=guedes n=ansible | PLAY [Setup Stack de Monitoramento com Docker Compose] *****************************************************************
+2026-01-26 22:59:27,550 p=2486963 u=guedes n=ansible | TASK [Gathering Facts] *************************************************************************************************
+2026-01-26 22:59:27,918 p=2486963 u=guedes n=ansible | fatal: [localhost]: FAILED! => {"ansible_facts": {}, "changed": false, "failed_modules": {"setup": {"failed": true, "module_stderr": "sudo: uma senha é necessária\n", "module_stdout": "", "msg": "MODULE FAILURE\nSee stdout/stderr for the exact error", "rc": 1}}, "msg": "The following modules failed to execute: setup\n"}
+2026-01-26 22:59:27,919 p=2486963 u=guedes n=ansible | PLAY RECAP *************************************************************************************************************
+2026-01-26 22:59:27,920 p=2486963 u=guedes n=ansible | localhost                  : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   

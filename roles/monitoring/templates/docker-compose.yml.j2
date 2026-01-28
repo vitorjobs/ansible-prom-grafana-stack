@@ -1,0 +1,41 @@
+volumes:
+{% for volume in docker_volumes %}
+  {{ volume }}:
+{% endfor %}
+
+networks:
+  monitoring:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: {{ docker_network.subnet }}
+
+
+services:
+  prometheus:
+    image: {{ containers.prometheus.image }}
+    container_name: prometheus_ansible
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      monitoring:
+        ipv4_address: {{ containers.prometheus.ip_address }}
+    ports:
+      - "{{ containers.prometheus.host_port }}:9090"
+    restart: unless-stopped
+
+
+  grafana:
+    image: {{ containers.grafana.image }}
+    container_name: grafana_ansible
+    environment:
+      - GF_SECURITY_ADMIN_USER={{ containers.grafana.admin_user }}
+      - GF_SECURITY_ADMIN_PASSWORD={{ containers.grafana.admin_password }}
+    networks:
+      monitoring:
+        ipv4_address: {{ containers.grafana.ip_address }}
+    ports:
+      - "{{ containers.grafana.host_port }}:3000"
+    depends_on:
+      - prometheus
+    restart: unless-stopped

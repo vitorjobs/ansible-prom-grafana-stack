@@ -1,0 +1,35 @@
+# Requer: ansible-galaxy collection install community.docker
+
+- name: Criar diretório do projeto
+  file:
+    path: "{{ project_path }}"
+    state: directory
+    mode: "0755"
+
+- name: Criar diretório de configuração do Prometheus
+  file:
+    path: "{{ project_path }}/prometheus"
+    state: directory
+
+- name: Renderizar prometheus.yml
+  template:
+    src: prometheus.yml.j2
+    dest: "{{ project_path }}/prometheus/prometheus.yml"
+
+- name: Renderizar docker-compose.yml
+  template:
+    src: docker-compose.yml.j2
+    dest: "{{ project_path }}/docker-compose.yml"
+
+- name: Subir stack de monitoramento
+  command: docker compose up -d
+  args:
+    chdir: "{{ project_path }}"
+
+- name: Exibir resumo e troubleshooting
+  debug:
+    msg:
+      - "Stack de monitoramento iniciada"
+      - "Diretório: {{ project_path }}"
+      - "Acesse Grafana em http://localhost:3000"
+      - "Acesse Prometheus em http://localhost:9090"

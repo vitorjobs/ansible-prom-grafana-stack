@@ -1,0 +1,52 @@
+# Aqui ficam as variáveis de ambiente usadas no template do Docker Compose.
+
+project_name: monitoring
+
+# monitoring_dir: /opt/monitoring
+project_path: "/home/{{ ansible_user }}/{{ project_name }}"
+
+# Rede Docker com subnet específica
+docker_network:
+  name: "monitoring-net"
+  subnet: "172.30.0.0/16"
+
+# Containers com IPs fixos
+containers:
+  prometheus:
+    name: "prometheus-server"
+    image: "prom/prometheus:latest"
+    ip_address: "172.30.0.10"
+    host_port: 9090
+    container_port: 9090
+    volume_mappings:
+      - "./prometheus.yml:/etc/prometheus/prometheus.yml"
+      - "prometheus_data:/prometheus"
+  
+  grafana:
+    name: "grafana-dashboard"
+    image: "grafana/grafana:latest"
+    ip_address: "172.30.0.20"
+    host_port: 3000
+    container_port: 3000
+    admin_user: "admin"
+    admin_password: "admin123"
+    volume_mappings:
+      - "grafana_data:/var/lib/grafana"
+
+# Volumes Docker
+docker_volumes:
+  - "prometheus_data"
+  - "grafana_data"
+
+# prometheus:
+#   image: prom/prometheus:latest
+#   port: 9090
+
+# grafana:
+#   image: grafana/grafana:latest
+#   port: 3000
+#   admin_user: admin
+#   admin_password: admin
+
+
+# docker_compose_version: "3.9"

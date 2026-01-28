@@ -1,0 +1,10 @@
+---
+- name: Testar variáveis
+  hosts: localhost
+  
+  tasks:
+    - name: Mostrar variáveis
+      debug:
+        msg: 
+          - "project_path: {{ project_path }}"
+          - "project_name: {{ project_name }}"

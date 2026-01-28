@@ -1,0 +1,28 @@
+- name: Verificar se o diretório do projeto existe
+  stat:
+    path: "{{ project_path }}"
+  register: project_dir
+
+- name: Parar e remover containers, redes e volumes
+  command: docker compose down -v --remove-orphans
+  args:
+    chdir: "{{ project_path }}"
+  when: project_dir.stat.exists
+  register: destroy_output
+  failed_when: false
+  changed_when: "'Removing' in destroy_output.stdout or 'Stopped' in destroy_output.stdout"
+
+- name: Remover diretório do projeto
+  file:
+    path: "{{ project_path }}"
+    state: absent
+  when: project_dir.stat.exists
+
+- name: Exibir resumo da destruição
+  debug:
+    msg:
+      - "🧨 STACK DE MONITORAMENTO REMOVIDA"
+      - "Diretório: {{ project_path }}"
+      - "Containers, redes e volumes removidos"
+      - "{{ destroy_output.stdout_lines }}"
+      
